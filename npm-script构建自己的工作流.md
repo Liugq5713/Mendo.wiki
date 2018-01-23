@@ -39,7 +39,7 @@
 
 最后的package.json:
 
-    "clean": "rimraf dist/{css/*,js/*,images/*}",
+    	"clean": "rimraf dist/{css/*,js/*,images/*}",
         "autoprefixer": "postcss -u autoprefixer -r dist/css/*",
         "scss": "node-sass --output-style compressed -o dist/css src/scss",
         "lint": "eslint src/js || true",
@@ -67,4 +67,9 @@
 - parallelshell 命令 运行多个 npm script 命令的时候，用单引号对命令进行包裹，但是不行，只能通过反斜杠进行转译
 - imagemin 命令行教程里面是加了 -p 参数，会导致插件未找到的错误，请去掉。
 - browser-sync命令会先于构建脚本运行，亦或者是其他什么原因，同步会慢一步，这时候需要将目标文件夹的东西删除。
+- node-sass 我有一个需求就是可以编译多个文件，但是不在同一个文件夹里，但是node-sass命令行对于input只能是单一个文件或者是目录，如果你指定了输入目录，那么你一定得指定输出目录。
+- UglifyJS 就可以处理多个入口文件
+- npm 脚本有pre和post两个钩子。执行npm run build的时候，会自动按照下面的顺序执行。
+      npm run prebuild && npm run build && npm run postbuild
+  
   
