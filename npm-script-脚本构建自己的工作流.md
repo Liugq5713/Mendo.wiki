@@ -1,6 +1,6 @@
 初次使用 npm script
 
-参考教程：https://css-tricks.com/why-npm-scripts/
+> 参考教程：https://css-tricks.com/why-npm-scripts/
 
 构建工具可能存在的问题：
 
@@ -39,7 +39,7 @@
 
 最后的package.json:
 
-    	"clean": "rimraf dist/{css/*,js/*,images/*}",
+    "clean": "rimraf dist/{css/*,js/*,images/*}",
         "autoprefixer": "postcss -u autoprefixer -r dist/css/*",
         "scss": "node-sass --output-style compressed -o dist/css src/scss",
         "lint": "eslint src/js || true",
